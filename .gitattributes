@@ -1,9 +1,55 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# =============================================================================
+# Git LFS (Large File Storage) - Must be at the top for priority
+# Unity scenes and assets
 *.unity filter=lfs diff=lfs merge=lfs -text
 *.asset filter=lfs diff=lfs merge=lfs -text
 *.unitypackage filter=lfs diff=lfs merge=lfs -text
+# 3D Models
 *.fbx filter=lfs diff=lfs merge=lfs -text
+*.obj filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.dae filter=lfs diff=lfs merge=lfs -text
+# Images
 *.png filter=lfs diff=lfs merge=lfs -text
 *.jpg filter=lfs diff=lfs merge=lfs -text
-*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.tga filter=lfs diff=lfs merge=lfs -text
+# Audio
+*.mp3 filter=lfs diff=lfs merge=lfs -text
 *.wav filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+# Video
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
+# Other large files
+*.cubemap filter=lfs diff=lfs merge=lfs -text
+*.hdr filter=lfs diff=lfs merge=lfs -text
+# Unity Text Files - Code and Shaders
+*.cs diff=csharp text
+*.cginc text
+*.shader text
+# Unity YAML - Smaller text-based Unity files
+# Note: .unity and .asset are handled by LFS above
+# These are for files that should remain as text for better diffs
+*.mat merge=unityyamlmerge eol=lf
+*.anim merge=unityyamlmerge eol=lf
+*.prefab merge=unityyamlmerge eol=lf
+*.physicsMaterial2D merge=unityyamlmerge eol=lf
+*.physicMaterial merge=unityyamlmerge eol=lf
+*.meta merge=unityyamlmerge eol=lf
+*.controller merge=unityyamlmerge eol=lf
+# Other Binary Files (not in LFS, but marked as binary)
+*.gif binary
+*.ai binary
+*.tif binary
+# Compiled files
+*.dll binary
+*.exe binary
+*.so binary
+*.apk binary
+*.aab binary
 *.zip filter=lfs diff=lfs merge=lfs -text
